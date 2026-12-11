@@ -18,8 +18,8 @@ HTTP 先 `POST /session` 取得短期令牌，然后将 JSON 发送给 `POST /co
 
 ## 业务操作
 
-- 三角色均可用 `texture-record`、`workshop-swatches`、`grammage-range`、`surface-families`、`touch-grade`、`lightweight-sample`、`sheet-record`、`maker-catalog`、`texture-availability`、`region-offer`、`paper-supply`、`term-record`、`sample-vocab`、`language-variants`、`high-confidence`、`judgment-record`、`locale-probes`、`exact-label`、`graded-levels`、`query-coverage`、`edition-record`、`release-book`、`language-status`、`high-quality-release`、`fair-lookup`。
-- 操作员和管理员可用 `withdrawn-textures`、`offer-sheet`、`withdrawn-sheets`、`weight-stock`、`reduce-stock`、`submit-translation`、`waiting-terms`、`surface-names`、`label-query`、`wrong-texture-labels`、`void-labels`、`score-locale`、`stale-release-book`、`releases-sample-floor`。
+- 三角色均可用 `texture-record`、`workshop-swatches`、`grammage-range`、`surface-families`、`touch-grade`、`lightweight-sample`、`sheet-record`、`maker-catalog`、`texture-availability`、`region-offer`、`paper-supply`、`term-record`、`sample-vocab`、`language-variants`、`high-confidence`、`judgment-record`、`locale-probes`、`exact-label`、`graded-levels`、`query-coverage`、`edition-record`、`release-book`、`language-status`、`high-quality-release`、`fair-lookup`、`trial-sheet`、`trial-group`、`trial-score`。
+- 操作员和管理员可用 `withdrawn-textures`、`offer-sheet`、`withdrawn-sheets`、`weight-stock`、`reduce-stock`、`submit-translation`、`waiting-terms`、`surface-names`、`label-query`、`wrong-texture-labels`、`void-labels`、`score-locale`、`stale-release-book`、`releases-sample-floor`、`open-sheets`、`trial-open`。
 - 管理员专用 `register-texture`、`withdraw-texture`、`remove-sheet`、`retracted-terms`、`accept-translation`、`retract-translation`、`discard-judgment`、`publish-locale`。
 
 [值班交接](docs/shift.md)列出工作流、业务规则和故障分支。实例数据放在 `fixtures/day.json`，业务处理位于 `domain/`，`runtime/` 提供本地 HTTP、授权、审计与 SQLite WAL，`tests/` 包含回归测试。

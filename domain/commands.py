@@ -1,5 +1,5 @@
 """业务命令和角色边界。"""
-from domain import texture, sheet, term, judgment, edition
+from domain import texture, sheet, term, judgment, edition, trial
 
 OPERATIONS = {
     'register-texture': (texture.register_texture, ('admin',)),
@@ -49,6 +49,11 @@ OPERATIONS = {
     'high-quality-release': (edition.high_quality_release, ('viewer', 'operator', 'admin')),
     'releases-sample-floor': (edition.releases_sample_floor, ('operator', 'admin')),
     'fair-lookup': (edition.fair_lookup, ('viewer', 'operator', 'admin')),
+    'open-sheets': (trial.open_sheets, ('operator', 'admin')),
+    'trial-open': (trial.open_sheets, ('operator', 'admin')),
+    'trial-sheet': (trial.record_sheet, ('viewer', 'operator', 'admin')),
+    'trial-group': (trial.record_group, ('viewer', 'operator', 'admin')),
+    'trial-score': (trial.score_group, ('viewer', 'operator', 'admin')),
 }
 
 # Business decisions must be recomputed against current revisions and controls.
