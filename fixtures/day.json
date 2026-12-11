@@ -1,0 +1,140 @@
+{
+  "intake": [
+    [
+      "register-texture",
+      "admin",
+      {
+        "texture": "ripple",
+        "workshop": "Harum",
+        "family": "laid",
+        "roughness": 3,
+        "weight": 140
+      }
+    ],
+    [
+      "offer-sheet",
+      "operator",
+      {
+        "sheet": "sheet9",
+        "texture": "ripple",
+        "maker": "Lin",
+        "stock": 8,
+        "region": "Asia",
+        "public_name": "Reed ripple"
+      }
+    ],
+    [
+      "submit-translation",
+      "operator",
+      {
+        "term": "term1",
+        "texture": "ripple",
+        "language": "fr",
+        "phrase": "papier ondule",
+        "confidence": 9
+      }
+    ],
+    [
+      "accept-translation",
+      "admin",
+      {
+        "term": "term1",
+        "revision": 1
+      }
+    ],
+    [
+      "label-query",
+      "operator",
+      {
+        "judgment": "probe-fr",
+        "language": "fr",
+        "query_phrase": "papier ondule",
+        "texture": "ripple",
+        "grade": 3
+      }
+    ]
+  ],
+  "scenario": [
+    [
+      "02-grade",
+      "score-locale",
+      "operator",
+      {
+        "language": "fr"
+      },
+      200,
+      {
+        "minimum_score": 1.0
+      }
+    ],
+    [
+      "03-release",
+      "publish-locale",
+      "admin",
+      {
+        "edition": "edition7",
+        "language": "fr",
+        "minimum": 1,
+        "threshold": 0.8
+      },
+      200,
+      {
+        "edition": "edition7"
+      }
+    ],
+    [
+      "lookup",
+      "fair-lookup",
+      "viewer",
+      {
+        "edition": "edition7",
+        "phrase": "papier ondulé"
+      },
+      200,
+      {
+        "mode": "translated"
+      }
+    ],
+    [
+      "retract",
+      "retract-translation",
+      "admin",
+      {
+        "term": "term1",
+        "revision": 2
+      },
+      200,
+      {
+        "revision": 3
+      }
+    ],
+    [
+      "04-fallback",
+      "fair-lookup",
+      "viewer",
+      {
+        "edition": "edition7",
+        "phrase": "papier ondule"
+      },
+      200,
+      {
+        "reason": "regrade_locale"
+      }
+    ],
+    [
+      "05-reject",
+      "publish-locale",
+      "admin",
+      {
+        "edition": "new",
+        "language": "fr",
+        "minimum": 1,
+        "threshold": 0.8
+      },
+      409,
+      {
+        "error": "relevance_gate"
+      }
+    ]
+  ]
+}
